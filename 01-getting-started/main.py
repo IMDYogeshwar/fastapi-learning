@@ -28,8 +28,8 @@ def read_root(
     company:bool = False,
     auth: Annotated[str | None, Header()] = None
 ):
-    # if auth in (None , ""):
-    #     raise HTTPException(status_code = 401, detail = "Unauthorized")
+    if auth in (None , ""):
+        raise HTTPException(status_code = 401, detail = "Unauthorized")
     if empid not in fK_DB:
         raise HTTPException(status_code = 404, detail = "Not found")
     
