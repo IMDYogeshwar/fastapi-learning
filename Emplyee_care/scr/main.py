@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from api.routes import emp_router
+from .api.routes import emp_router
 
 version = "v1"
 
@@ -9,9 +9,6 @@ app = FastAPI()
 
 app.include_router(emp_router, prefix=f"{version_prefix}/emp", tags=["emp"])
 
-class updatebook(BaseModel):
-    name:str
-    com:str
 
 
 

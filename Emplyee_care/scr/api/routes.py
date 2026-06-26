@@ -1,20 +1,25 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from scr. from 
+from fastapi import APIRouter, Depends
+from typing import List
+from sqlmodel.ext.asyncio.session import AsyncSession
 
-emp_router = FastAPI()
+from ..db.main import get_session
+from ..schemas.schemas import UpdateEMP
+from ..services.service import Emp
 
-@emp_router.get("/")
-async def get_allbooks():
-    return DB
+emp_router = APIRouter()
 
-@emp_router.patch("/{bookid}")
-async def update_DB(
-    bookid:int,
-    book_update: updatebook
-):
-    for book in DB:
-        if book["id"] == bookid:
-            book["name"] = book_update.name
-            book["com"] = book_update.com
-            return book    
+@emp_router.get("/", response_model=List[UpdateEMP])
+async def get_allemp(session: AsyncSession = Depends(get_session)):
+    emp = Emp()
+    return await emp.get_all(session)
+
+# @emp_router.patch("/{empid}")
+# async def update_emp(
+#     empid:int,
+#     emp_update: updateemp
+# ):
+#     for emp in DB:
+#         if emp["id"] == empid:
+#             emp["name"] = emp_update.name
+#             emp["com"] = emp_update.com
+#             return emp    
