@@ -16,6 +16,6 @@ class Employee(SQLModel, table=True):
     joining_date: Optional[date] = None
     status: Optional[str] = None
 
-    team_id: Optional[int] = Field(default=None, foreign_key="teams.id")
-    role_id: Optional[int] = Field(default=None, foreign_key="roles.id")
-    location_id: Optional[int] = Field(default=None, foreign_key="locations.id")
+    team_id: Optional[int] = Field(default=None)
+    role_id: Optional[int] = Field(default=None)
+    location_id: Optional[int] = Field(default=None)

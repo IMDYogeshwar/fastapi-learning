@@ -1,11 +1,23 @@
 from fastapi import FastAPI
 from .api.routes import emp_router
+from contextlib import asynccontextmanager
+from .db.main import initdb
 
 version = "v1"
 
 version_prefix = f"/api/{version}"
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+	await initdb()
+	try:
+		yield
+	finally:
+		return
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(emp_router, prefix=f"{version_prefix}/emp", tags=["emp"])
 
